@@ -1,0 +1,5 @@
+streamlit>=1.38
+tensorflow>=2.16
+numpy>=1.26,<2.2
+Pillow>=10
+huggingface_hub>=0.24
