@@ -58,7 +58,9 @@ When using the hosted model, an internet connection is required for the initial 
 
 ## Model and image handling
 
-The app follows the notebook's four-class output order: `glioma`, `meningioma`, `notumor`, `pituitary`. Uploaded images are converted to RGB, resized to **256 × 256**, and scaled to **[0, 1]**, matching the notebook's image size and normalization. The app accepts JPG, JPEG, and PNG images.
+The app follows the notebook's four-class output order: `glioma`, `meningioma`, `notumor`, `pituitary`. Uploaded images are converted to RGB, resized to **256 × 256**, and scaled to **[0, 1]**, matching the notebook's image size and normalization. The app accepts JPG, JPEG, and PNG images up to **200 MB per file**.
+
+The upload limit is set in [`.streamlit/config.toml`](.streamlit/config.toml).
 
 The displayed scores come directly from the model's output. They should not be interpreted as calibrated confidence or as a medical assessment. Use MRI images similar to the notebook's training data; performance on other image sources is not established here.
 

@@ -132,11 +132,25 @@ st.markdown(
         padding: 1rem;
         border: 1.5px dashed #9abbb7;
         border-radius: 16px;
-        background: #f8fdfc;
+        background: #f8fdfc !important;
+        color: #101828 !important;
     }
-    [data-testid="stFileUploader"] *, [data-testid="stFileUploaderDropzone"] * {
+    [data-testid="stFileUploaderDropzone"] {
+        border-radius: 12px;
+        background: #f8fdfc !important;
+        color: #101828 !important;
+    }
+    [data-testid="stFileUploader"] *,
+    [data-testid="stFileUploaderDropzone"] *,
+    [data-testid="stFileUploader"] button,
+    [data-testid="stFileUploaderDropzone"] button {
         color: #101828 !important;
         font-weight: 700 !important;
+    }
+    [data-testid="stFileUploader"] button,
+    [data-testid="stFileUploaderDropzone"] button {
+        border: 1px solid #a9c9c5 !important;
+        background: #e8f7f4 !important;
     }
     [data-testid="stButton"] button {
         min-height: 3rem;
@@ -238,7 +252,7 @@ with upload_column:
     uploaded_file = st.file_uploader(
         "Upload brain MRI image",
         type=("jpg", "jpeg", "png"),
-        help="For the best demo results, use a brain MRI similar to the training dataset.",
+        help="JPG, JPEG, or PNG. Maximum file size: 200 MB.",
     )
     if uploaded_file is not None:
         try:
