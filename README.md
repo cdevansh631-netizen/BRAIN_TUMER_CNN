@@ -1,88 +1,129 @@
-# NeuroScan — Brain MRI Classifier
+<div align="center">
+  <img src="assets/brain.svg" alt="NeuroScan brain illustration" width="150">
+  <h1>NeuroScan</h1>
+  <p><strong>Brain MRI image classification · Streamlit demo</strong></p>
+  <p>Explore a four-class MRI image classifier with a simple upload-and-predict workflow.</p>
+  <p>
+    <a href="https://tumerclassifier.streamlit.app/">
+      <img src="https://img.shields.io/badge/OPEN_LIVE_DEMO-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open the live Streamlit demo">
+    </a>
+    &nbsp;
+    <a href="https://huggingface.co/itsdev8279/cancer">
+      <img src="https://img.shields.io/badge/MODEL-Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="View the model on Hugging Face">
+    </a>
+  </p>
+</div>
 
-A polished Streamlit demo for exploring a convolutional neural network trained to classify brain MRI images into four dataset classes: **glioma**, **meningioma**, **pituitary tumor**, and **no tumor**.
+> [!WARNING]
+> **Research and education only.** This application is not a medical device and does not diagnose disease. Model scores are not clinical probabilities. Never use its output to make health or treatment decisions; consult a qualified healthcare professional.
 
-> **Research and education only.** This application is not a medical device and cannot diagnose a condition. Model scores are not clinical probabilities. Consult a qualified healthcare professional about medical imaging.
+## Explore
 
-## Preview
+| [🚀 Try the live app](https://tumerclassifier.streamlit.app/) | [🤗 View the model](https://huggingface.co/itsdev8279/cancer) | [📓 Open the training notebook](Tumer_Classifier.ipynb) |
+|:---:|:---:|:---:|
 
-The app includes a custom brain illustration, MRI upload and preview, a predicted class, and per-class model scores. It is designed around the model and preprocessing described in `Tumer_Classifier.ipynb`.
+## What you can do
 
-## Requirements
+- Upload and preview a **JPG, JPEG, or PNG** brain MRI image (up to **200 MB**).
+- Get a predicted class and a score breakdown across four categories.
+- Use the hosted Keras model, downloaded from Hugging Face on the first prediction.
+- Run the app locally with an optional local model file.
 
-- Python 3.10–3.12 recommended
-- Internet access to download the trained model from Hugging Face on first prediction, or a local `cancer.keras` file
-- Dependencies listed in [`requirements.txt`](requirements.txt)
+| Class | Display name |
+|---|---|
+| `glioma` | Glioma |
+| `meningioma` | Meningioma |
+| `notumor` | No Tumor |
+| `pituitary` | Pituitary Tumor |
 
-The trained `cancer.keras` model is hosted in the public Hugging Face repository [`itsdev8279/cancer`](https://huggingface.co/itsdev8279/cancer). The app downloads it automatically the first time you request a prediction and caches it locally. Model weights are not included in this Git repository.
+## Run it locally
 
-## Run locally
-
-Create and activate a virtual environment, then install the dependencies:
+**You'll need:** Python 3.10–3.12 recommended, an internet connection for the initial hosted-model download, and the packages in [`requirements.txt`](requirements.txt).
 
 ```bash
+git clone https://github.com/cdevansh631-netizen/BRAIN_TUMER_CNN.git
+cd BRAIN_TUMER_CNN
 python -m venv .venv
 ```
 
-On Windows:
+<details>
+<summary><strong>Activate the environment</strong></summary>
+
+**Windows PowerShell**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-On macOS or Linux:
+**macOS / Linux**
 
 ```bash
 source .venv/bin/activate
 ```
+</details>
 
-Install packages and launch Streamlit:
+Install the dependencies and start the app:
 
 ```bash
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app automatically downloads `cancer.keras` from Hugging Face when you make your first prediction. To use a local model instead, put `cancer.keras` in the project root next to `app.py`. You can also point to a model stored elsewhere by setting `BRAIN_TUMOR_MODEL_PATH` before launching:
+The app opens locally in your browser. On the first prediction, it downloads `cancer.keras` from [`itsdev8279/cancer`](https://huggingface.co/itsdev8279/cancer) and caches it for future runs.
+
+<details>
+<summary><strong>Use a local model instead</strong></summary>
+
+Place `cancer.keras` in the project root, or set `BRAIN_TUMOR_MODEL_PATH` to an existing model file before starting Streamlit.
+
+**Windows PowerShell**
 
 ```powershell
 $env:BRAIN_TUMOR_MODEL_PATH = "C:\path\to\cancer.keras"
 streamlit run app.py
 ```
 
+**macOS / Linux**
+
 ```bash
 BRAIN_TUMOR_MODEL_PATH=/path/to/cancer.keras streamlit run app.py
 ```
+</details>
 
-When using the hosted model, an internet connection is required for the initial download. The app caches the model for later runs. For an offline setup, download `cancer.keras` from the model repository and place it in the project root, or configure `BRAIN_TUMOR_MODEL_PATH`.
+## Behind the prediction
 
-## Model and image handling
+The app matches the preprocessing in [`Tumer_Classifier.ipynb`](Tumer_Classifier.ipynb): images are converted to RGB, resized to **256 × 256**, and normalized to **[0, 1]** before inference. The output scores are the model's raw class scores and are **not calibrated confidence values**.
 
-The app follows the notebook's four-class output order: `glioma`, `meningioma`, `notumor`, `pituitary`. Uploaded images are converted to RGB, resized to **256 × 256**, and scaled to **[0, 1]**, matching the notebook's image size and normalization. The app accepts JPG, JPEG, and PNG images up to **200 MB per file**.
+| Component | Details |
+|---|---|
+| Model | Keras model, `cancer.keras` |
+| Model hosting | [Hugging Face · itsdev8279/cancer](https://huggingface.co/itsdev8279/cancer) |
+| Accepted images | `.jpg`, `.jpeg`, `.png` |
+| Maximum upload size | **200 MB per file**, set in [`.streamlit/config.toml`](.streamlit/config.toml) |
+| Image input | RGB · 256 × 256 · values scaled to [0, 1] |
 
-The upload limit is set in [`.streamlit/config.toml`](.streamlit/config.toml).
+<details>
+<summary><strong>Dataset and attribution</strong></summary>
 
-The displayed scores come directly from the model's output. They should not be interpreted as calibrated confidence or as a medical assessment. Use MRI images similar to the notebook's training data; performance on other image sources is not established here.
+The training notebook uses the [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar, made available under **CC BY 4.0**. Follow the dataset's license and attribution terms when redistributing the data or derivative materials.
+</details>
 
-## Dataset
-
-The notebook uses the [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar, made available under **CC BY 4.0**. Follow the dataset license and attribution terms when redistributing data or derived materials.
-
-## Project files
+## Project structure
 
 ```text
 .
-├── app.py
+├── .streamlit/
+│   └── config.toml       # 200 MB upload limit
 ├── assets/
-│   └── brain.svg
+│   └── brain.svg         # App and README illustration
+├── app.py                # Streamlit interface and predictions
 ├── requirements.txt
 ├── Tumer_Classifier.ipynb
-└── cancer.keras        # optional local copy; hosted on Hugging Face
+└── cancer.keras          # Optional local copy; hosted on Hugging Face
 ```
 
-## Limitations
+## Important limitations
 
-- This is an educational image-classification demo, not a clinical tool.
-- Predictions depend on the trained model and may be wrong or overconfident.
-- The repository does not include model weights, clinical validation, or a medical workflow.
-- Do not use app output to make health or treatment decisions.
+- The model can make incorrect predictions, including on images unlike its training data.
+- This project does not provide clinical validation or a medical workflow.
+- Do not use the app output to diagnose, treat, or make health decisions.
